@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capital Quiz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; }
+        .quiz-card { max-width: 500px; margin: 60px auto; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .option-btn { transition: transform 0.2s; font-size: 1.1rem; }
+        .option-btn:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card quiz-card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <span class="badge bg-primary mb-2">Question {{ q_num }} of {{ total }}</span>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                  {% if messages %}
+                    {% for category, message in messages %}
+                      <div class="alert alert-{{ category }} text-center">{{ message }}</div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <h3 class="text-center mb-4">What is the capital of <br><strong>{{ country }}</strong>?</h3>
+                
+                <!-- Each button sends the text of the capital back to the Python script -->
+                <form method="POST" class="d-grid gap-3">
+                    {% for option in options %}
+                        <button type="submit" name="answer" value="{{ option }}" class="btn btn-outline-dark option-btn p-3">
+                            {{ option }}
+                        </button>
+                    {% endfor %}
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
